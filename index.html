@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Build | اصنعي باقتك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--ink:#493b40;--muted:#88777d;--pink:#e9b9c5;--rose:#bd788d;--cream:#fffaf6;--line:#f0e2df}
+*{box-sizing:border-box}body{margin:0;background:#fffaf7;color:var(--ink);font-family:'Cairo',sans-serif}
+header{padding:24px 6vw 14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:1px;color:#9b6276}.logo span{color:#d6a6a5}
+header small{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:12px 22px 55px}
+.intro{text-align:center;margin:14px 0 28px}.intro h1{font-family:'Amiri',serif;font-size:42px;font-weight:700;margin:0 0 4px}.intro p{color:var(--muted);margin:0;font-size:14px}
+.workspace{display:grid;grid-template-columns: minmax(0,1.2fr) minmax(290px,.8fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:0 10px 35px #77535b0b}
+.panel h2{font-size:17px;margin:0 0 14px}.canvas-wrap{position:relative;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff8f5 68%,#f8eeeb 100%);border:1px solid #f3e5e1;border-radius:18px;overflow:hidden;min-height:440px}
+#bouquet{width:100%;height:440px;display:block;touch-action:none}
+.hint{font-size:11px;color:#a28e91;text-align:center;margin:9px 0 0}
+.section{padding:15px 0;border-bottom:1px solid #f3e9e6}.section:last-child{border:0;padding-bottom:0}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.section-title strong{font-size:13px}.section-title span{font-size:11px;color:#a18d91}
+.flower-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flower{border:1px solid var(--line);background:#fffaf8;border-radius:13px;padding:9px 5px;cursor:pointer;color:var(--ink);font-family:inherit;transition:.18s}
+.flower:hover,.flower:focus{border-color:#d49baa;background:#fff3f5;transform:translateY(-1px)}
+.flower .emoji{font-size:27px;display:block;margin-bottom:3px}.flower b{font-size:11px;font-weight:600}
+.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #e8d9d7;cursor:pointer}.swatch.active{box-shadow:0 0 0 2px #98677a}
+.wrap-options{display:flex;gap:8px;flex-wrap:wrap}.wrap-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}.wrap-btn.active{border-color:#c88fa0;background:#fff2f5}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:13px;outline:none}input:focus{border-color:#c88fa0}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.primary{background:#b9788d;color:#fff}.secondary{background:#f8eeeb;color:#765864}.danger{background:#fff2f1;color:#a85e65}
+.selected-note{font-size:11px;color:#a18d91;min-height:18px;margin-top:8px}
+footer{text-align:center;color:#b09da0;font-size:11px;padding:20px}
+@media(max-width:760px){header{padding:18px 5vw}.workspace{grid-template-columns:1fr}.intro h1{font-size:35px}.canvas-wrap{min-height:360px}#bouquet{height:360px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Bloom <span>&</span> Build</div><small>little flowers, lovely moments ✿</small></header>
+<main>
+<section class="intro"><h1>اصنعي باقتك الخاصة</h1><p>اختاري زهورك، رتّبيها بطريقتك، واصنعي باقة تشبهك ♡</p></section>
+<div class="workspace">
+<section class="panel">
+<h2>مساحة تصميم الباقة</h2>
+<div class="canvas-wrap"><svg id="bouquet" viewBox="0 0 600 440" role="img" aria-label="مساحة تصميم باقة الزهور">
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c6ca"/><stop offset="1" stop-color="#c98e9e"/></linearGradient></defs>
+<g id="stems"></g><g id="flowers"></g>
+<g id="wrapper" pointer-events="none">
+<path d="M205 278 Q300 310 395 278 L350 421 Q300 442 250 421Z" fill="url(#paper)" opacity=".95"/>
+<path d="M205 278 Q300 310 395 278 L350 421 Q300 442 250 421Z" fill="none" stroke="#c18d98" stroke-width="2"/>
+<path d="M300 321 L300 435" stroke="#fff4ef" stroke-width="2" opacity=".6"/>
+<path d="M300 360 C260 338 247 376 300 388 C353 376 340 338 300 360Z" fill="#b66e83"/>
+<path d="M300 375 L282 418 M300 375 L318 418" stroke="#a45e76" stroke-width="3" fill="none"/>
+</g>
+<text x="300" y="28" text-anchor="middle" fill="#c4a7a8" font-size="13" font-family="Cairo">اسحبي الزهور لترتيبها</text>
+</svg></div>
+<p class="hint">اضغطي على الزهرة لتحديدها، ثم اسحبيها لتغيير مكانها.</p>
+<div class="selected-note" id="selectedNote">لم يتم تحديد زهرة</div>
+<div class="actions">
+<button class="btn secondary" id="deleteBtn">حذف الزهرة المحددة</button>
+<button class="btn secondary" id="resetBtn">بدء من جديد</button>
+<button class="btn primary" id="saveBtn">حفظ الباقة كصورة</button>
+</div>
+</section>
+<aside class="panel">
+<h2>تفاصيل باقتك</h2>
+<div class="section"><div class="section-title"><strong>١. اختاري الزهور</strong><span>اضغطي لإضافتها</span></div>
+<div class="flower-grid">
+<button class="flower" data-type="rose"><span class="emoji">🌹</span><b>جوري</b></button>
+<button class="flower" data-type="tulip"><span class="emoji">🌷</span><b>توليب</b></button>
+<button class="flower" data-type="daisy"><span class="emoji">🌼</span><b>أقحوان</b></button>
+<button class="flower" data-type="sun"><span class="emoji">🌻</span><b>دوار الشمس</b></button>
+<button class="flower" data-type="lavender"><span class="emoji">💜</span><b>لافندر</b></button>
+<button class="flower" data-type="sakura"><span class="emoji">🌸</span><b>ساكورا</b></button>
+</div></div>
+<div class="section"><div class="section-title"><strong>٢. لون الزهور</strong><span>للزهور الجديدة</span></div>
+<div class="colors" id="flowerColors">
+<button class="swatch active" data-color="#d97991" style="background:#d97991" aria-label="وردي"></button>
+<button class="swatch" data-color="#f2c2cb" style="background:#f2c2cb" aria-label="وردي فاتح"></button>
+<button class="swatch" data-color="#f1d7a4" style="background:#f1d7a4" aria-label="أصفر"></button>
+<button class="swatch" data-color="#a8b99a" style="background:#a8b99a" aria-label="أخضر"></button>
+<button class="swatch" data-color="#a99acb" style="background:#a99acb" aria-label="بنفسجي"></button>
+<button class="swatch" data-color="#fff0e8" style="background:#fff0e8" aria-label="أبيض"></button>
+<button class="swatch" data-color="#bd5269" style="background:#bd5269" aria-label="أحمر"></button>
+</div></div>
+<div class="section"><div class="section-title"><strong>٣. لون التغليف</strong></div>
+<div class="wrap-options" id="wrapColors">
+<button class="wrap-btn active" data-wrap="#e9c6ca">وردي</button><button class="wrap-btn" data-wrap="#e8dfd0">كريمي</button><button class="wrap-btn" data-wrap="#c9d5c4">أخضر</button><button class="wrap-btn" data-wrap="#d8c9e8">لافندر</button>
+</div></div>
+<div class="section"><div class="section-title"><strong>٤. بطاقة الإهداء</strong></div>
+<input id="message" type="text" maxlength="42" placeholder="اكتبي عبارة لطيفة..."></div>
+</aside>
+</div>
+</main>
+<footer>Made with love & flowers · Bloom & Build</footer>
+<script>
+const svgNS='http://www.w3.org/2000/svg', flowerLayer=document.getElementById('flowers'), stemLayer=document.getElementById('stems');
+let flowers=[],selected=null,flowerColor='#d97991',wrapColor='#e9c6ca',drag=null;
+const bouquet=document.getElementById('bouquet');
+function el(tag,attrs={}){const n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n}
+function flowerShape(type,color){
+ const g=el('g'); const petal=(x,y,rx,ry,fill,rot=0)=>g.appendChild(el('ellipse',{cx:x,cy:y,rx,ry,fill,transform:`rotate(${rot} 0 0)`}));
+ if(type==='rose'){
+  for(let i=0;i<10;i++){let a=i*Math.PI/5;petal(Math.cos(a)*10,Math.sin(a)*10,9,14,color,i*36)}
+  g.appendChild(el('circle',{r:8,fill:'#a84f68'}));g.appendChild(el('path',{d:'M-5 1 Q0 -8 6 -2 Q2 7 -5 1',fill:'#e9a0ad'}));
+ }else if(type==='tulip'){
+  g.appendChild(el('path',{d:'M-18 8 Q-22 -17 -8 -21 Q0 -10 0 -23 Q14 -18 18 8 Q8 20 0 8 Q-9 20 -18 8Z',fill:color,stroke:'#ffffff55','stroke-width':1.5}));
+ }else if(type==='daisy'||type==='sun'){
+  for(let i=0;i<12;i++){let a=i*Math.PI/6;g.appendChild(el('ellipse',{cx:Math.cos(a)*15,cy:Math.sin(a)*15,rx:6,ry:11,fill:type==='sun'?'#f3c34f':color,transform:`rotate(${i*30} ${Math.cos(a)*15} ${Math.sin(a)*15})`}))}
+  g.appendChild(el('circle',{r:type==='sun'?9:7,fill:type==='sun'?'#754c32':'#e9c86f'}));
+ }else if(type==='lavender'){
+  for(let i=0;i<5;i++)g.appendChild(el('ellipse',{cx:(i%2?5:-5),cy:-i*6,rx:5,ry:8,fill:color,transform:`rotate(${i%2?35:-35} 0 ${-i*6})`}));
+ }else{
+  for(let i=0;i<5;i++){let a=i*2*Math.PI/5;g.appendChild(el('ellipse',{cx:Math.cos(a)*10,cy:Math.sin(a)*10,rx:8,ry:13,fill:color,transform:`rotate(${i*72} ${Math.cos(a)*10} ${Math.sin(a)*10})`}))}
+  g.appendChild(el('circle',{r:6,fill:'#e9c86f'}));
+ }
+ return g;
+}
+function render(){
+ flowerLayer.innerHTML='';stemLayer.innerHTML='';
+ flowers.forEach(f=>{
+  stemLayer.appendChild(el('path',{d:`M${f.x} ${f.y+12} Q${f.x-12} ${f.y+75} ${300+(f.x-300)*.35} 320`,stroke:'#849b7c','stroke-width':3,fill:'none','stroke-linecap':'round'}));
+  const g=el('g',{transform:`translate(${f.x} ${f.y})`,style:'cursor:grab'});g.appendChild(flowerShape(f.type,f.color));
+  if(f.id===selected)g.appendChild(el('circle',{r:27,fill:'none',stroke:'#b9788d','stroke-width':2,'stroke-dasharray':'4 4'}));
+  g.dataset.id=f.id;flowerLayer.appendChild(g);
+ });
+ document.getElementById('wrapper').querySelector('path').setAttribute('fill',wrapColor);
+ const note=document.getElementById('selectedNote');note.textContent=selected?'تم تحديد زهرة — اسحبيها لتغيير مكانها':'لم يتم تحديد زهرة';
+ const msg=document.getElementById('message').value;
+ let old=document.getElementById('giftText');if(old)old.remove();
+ if(msg){const t=el('text',{id:'giftText',x:300,y:405,'text-anchor':'middle',fill:'#fffaf7','font-size':12,'font-family':'Cairo'});t.textContent=msg.slice(0,23);bouquet.appendChild(t)}
+}
+function addFlower(type){
+ const angle=flowers.length*2.399, radius=25+Math.min(flowers.length,7)*9;
+ const x=300+Math.cos(angle)*radius,y=210+Math.sin(angle)*radius*.72;
+ const f={id:Date.now()+Math.random(),type,color:flowerColor,x,y};flowers.push(f);selected=f.id;render();
+}
+document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>addFlower(b.dataset.type)));
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');flowerColor=b.dataset.color}));
+document.querySelectorAll('.wrap-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.wrap-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');wrapColor=b.dataset.wrap;render()}));
+document.getElementById('message').addEventListener('input',render);
+document.getElementById('deleteBtn').onclick=()=>{flowers=flowers.filter(f=>f.id!==selected);selected=null;render()};
+document.getElementById('resetBtn').onclick=()=>{flowers=[];selected=null;document.getElementById('message').value='';render()};
+function point(evt){const p=bouquet.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;return p.matrixTransform(bouquet.getScreenCTM().inverse())}
+bouquet.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-id]');if(!g)return;const p=point(e);selected=Number(g.dataset.id)||g.dataset.id;const f=flowers.find(x=>String(x.id)===String(selected));if(f){drag={id:f.id,dx:f.x-p.x,dy:f.y-p.y};bouquet.setPointerCapture(e.pointerId);render()}});
+bouquet.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e),f=flowers.find(x=>x.id===drag.id);if(f){f.x=Math.max(35,Math.min(565,p.x+drag.dx));f.y=Math.max(45,Math.min(285,p.y+drag.dy));render()}});
+bouquet.addEventListener('pointerup',()=>drag=null);bouquet.addEventListener('pointercancel',()=>drag=null);
+document.getElementById('saveBtn').onclick=()=>{
+ const clone=bouquet.cloneNode(true);clone.setAttribute('xmlns',svgNS);
+ const xml=new XMLSerializer().serializeToString(clone),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='my-bloom-bouquet.svg';a.click();URL.revokeObjectURL(url);
+};
+render();
+</script>
+</body></html>

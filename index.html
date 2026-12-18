@@ -95,29 +95,59 @@ const svgNS='http://www.w3.org/2000/svg', flowerLayer=document.getElementById('f
 let flowers=[],selected=null,flowerColor='#d97991',wrapColor='#e9c6ca',drag=null;
 const bouquet=document.getElementById('bouquet');
 function el(tag,attrs={}){const n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n}
-function flowerShape(type,color){
- const g=el('g'); const petal=(x,y,rx,ry,fill,rot=0)=>g.appendChild(el('ellipse',{cx:x,cy:y,rx,ry,fill,transform:`rotate(${rot} 0 0)`}));
+function shade(hex,amount){
+ const n=parseInt(hex.replace('#',''),16),r=Math.max(0,Math.min(255,(n>>16)+amount)),g=Math.max(0,Math.min(255,((n>>8)&255)+amount)),b=Math.max(0,Math.min(255,(n&255)+amount));
+ return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+function flowerShape(type,color,id){
+ const g=el('g');
+ const gradId='petal-'+String(id).replace(/[^a-zA-Z0-9]/g,'');
+ const defs=el('defs'),grad=el('radialGradient',{id:gradId,cx:'38%',cy:'28%',r:'75%'});
+ grad.appendChild(el('stop',{offset:'0%','stop-color':shade(color,48)}));
+ grad.appendChild(el('stop',{offset:'58%','stop-color':color}));
+ grad.appendChild(el('stop',{offset:'100%','stop-color':shade(color,-48)}));defs.appendChild(grad);g.appendChild(defs);
+ const fill=`url(#${gradId})`,dark=shade(color,-55),light=shade(color,35);
+ const petal=(x,y,rx,ry,rot=0,opacity=1)=>g.appendChild(el('ellipse',{cx:x,cy:y,rx,ry,fill,stroke:dark,'stroke-width':.65,opacity,transform:`rotate(${rot} ${x} ${y})`}));
  if(type==='rose'){
-  for(let i=0;i<10;i++){let a=i*Math.PI/5;petal(Math.cos(a)*10,Math.sin(a)*10,9,14,color,i*36)}
-  g.appendChild(el('circle',{r:8,fill:'#a84f68'}));g.appendChild(el('path',{d:'M-5 1 Q0 -8 6 -2 Q2 7 -5 1',fill:'#e9a0ad'}));
+  // A rose is built from overlapping, cupped layers rather than a flat circle.
+  for(let i=0;i<11;i++){const a=i*2*Math.PI/11;petal(Math.cos(a)*10,Math.sin(a)*10,8.5,13,i*360/11)}
+  for(let i=0;i<7;i++){const a=i*2*Math.PI/7+.24;petal(Math.cos(a)*5.2,Math.sin(a)*5.2,5.8,9,a*57)}
+  g.appendChild(el('path',{d:'M-5 2 C-10 -7 -1 -13 4 -7 C11 -11 13 -1 5 4 C2 10 -7 9 -5 2Z',fill:light,stroke:dark,'stroke-width':.8}));
+  g.appendChild(el('path',{d:'M-2 1 Q-1 -5 4 -5 M0 5 Q5 2 6 -2',fill:'none',stroke:dark,'stroke-width':1.2,'stroke-linecap':'round'}));
  }else if(type==='tulip'){
-  g.appendChild(el('path',{d:'M-18 8 Q-22 -17 -8 -21 Q0 -10 0 -23 Q14 -18 18 8 Q8 20 0 8 Q-9 20 -18 8Z',fill:color,stroke:'#ffffff55','stroke-width':1.5}));
+  g.appendChild(el('path',{d:'M-19 11 C-25 -1 -20 -19 -10 -23 C-5 -15 -2 -10 0 -24 C9 -22 13 -15 13 -8 C20 -15 24 -3 18 11 C12 23 4 18 0 11 C-7 21 -15 20 -19 11Z',fill,stroke:dark,'stroke-width':1.1}));
+  g.appendChild(el('path',{d:'M-10 -17 Q-8 -3 -5 12 M1 -20 Q3 -3 1 12 M13 -12 Q9 0 8 12',fill:'none',stroke:light,'stroke-width':1.5,opacity:.8,'stroke-linecap':'round'}));
  }else if(type==='daisy'||type==='sun'){
-  for(let i=0;i<12;i++){let a=i*Math.PI/6;g.appendChild(el('ellipse',{cx:Math.cos(a)*15,cy:Math.sin(a)*15,rx:6,ry:11,fill:type==='sun'?'#f3c34f':color,transform:`rotate(${i*30} ${Math.cos(a)*15} ${Math.sin(a)*15})`}))}
-  g.appendChild(el('circle',{r:type==='sun'?9:7,fill:type==='sun'?'#754c32':'#e9c86f'}));
+  for(let i=0;i<20;i++){const a=i*2*Math.PI/20,r=type==='sun'?17:16;const x=Math.cos(a)*r,y=Math.sin(a)*r;g.appendChild(el('ellipse',{cx:x,cy:y,rx:type==='sun'?4.8:5.2,ry:type==='sun'?10:12,fill:type==='sun'?'url(#'+gradId+')':'#fffaf1',stroke:type==='sun'?dark:'#e7d8c9','stroke-width':.65,transform:`rotate(${i*18} ${x} ${y})`}));}
+  if(type==='sun'){
+   g.appendChild(el('circle',{r:10.5,fill:'#68452f',stroke:'#4b3428','stroke-width':1}));
+   for(let i=0;i<34;i++){const a=i*2.399,r=2+(i%5)*1.45;g.appendChild(el('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r,r:.8,fill:i%2?'#d4a15d':'#3f2c24',opacity:.9}));}
+  }else{
+   g.appendChild(el('circle',{r:7.5,fill:'#dcae43',stroke:'#b98530','stroke-width':1}));
+   for(let i=0;i<9;i++){const a=i*2.4;g.appendChild(el('circle',{cx:Math.cos(a)*4,cy:Math.sin(a)*4,r:1,fill:'#f8df91'}));}
+  }
  }else if(type==='lavender'){
-  for(let i=0;i<5;i++)g.appendChild(el('ellipse',{cx:(i%2?5:-5),cy:-i*6,rx:5,ry:8,fill:color,transform:`rotate(${i%2?35:-35} 0 ${-i*6})`}));
+  for(let i=0;i<6;i++){
+   const y=9-i*6.5;
+   g.appendChild(el('ellipse',{cx:-4,cy:y,rx:4.5,ry:7,fill,stroke:dark,'stroke-width':.6,transform:`rotate(-28 -4 ${y})`}));
+   g.appendChild(el('ellipse',{cx:4,cy:y-2,rx:4.5,ry:7,fill,stroke:dark,'stroke-width':.6,transform:`rotate(28 4 ${y-2})`}));
+  }
+  g.appendChild(el('path',{d:'M0 18 Q-2 0 0 -28',stroke:'#718b67','stroke-width':2,fill:'none'}));
  }else{
-  for(let i=0;i<5;i++){let a=i*2*Math.PI/5;g.appendChild(el('ellipse',{cx:Math.cos(a)*10,cy:Math.sin(a)*10,rx:8,ry:13,fill:color,transform:`rotate(${i*72} ${Math.cos(a)*10} ${Math.sin(a)*10})`}))}
-  g.appendChild(el('circle',{r:6,fill:'#e9c86f'}));
+  for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2,x=Math.cos(a)*8,y=Math.sin(a)*8;g.appendChild(el('path',{d:`M0 0 C${x-10} ${y-12} ${x-13} ${y+2} ${x} ${y+13} C${x+13} ${y+2} ${x+10} ${y-12} 0 0Z`,fill,stroke:dark,'stroke-width':.65,transform:`rotate(${i*72})`}));}
+  g.appendChild(el('circle',{r:5.5,fill:'#e8c36b',stroke:'#bd9850','stroke-width':.7}));
+  for(let i=0;i<7;i++){const a=i*2.4;g.appendChild(el('circle',{cx:Math.cos(a)*3,cy:Math.sin(a)*3,r:.7,fill:'#fff1b9'}));}
  }
  return g;
 }
 function render(){
  flowerLayer.innerHTML='';stemLayer.innerHTML='';
  flowers.forEach(f=>{
-  stemLayer.appendChild(el('path',{d:`M${f.x} ${f.y+12} Q${f.x-12} ${f.y+75} ${300+(f.x-300)*.35} 320`,stroke:'#849b7c','stroke-width':3,fill:'none','stroke-linecap':'round'}));
-  const g=el('g',{transform:`translate(${f.x} ${f.y})`,style:'cursor:grab'});g.appendChild(flowerShape(f.type,f.color));
+  const baseX=300+(f.x-300)*.35, baseY=320;
+  stemLayer.appendChild(el('path',{d:`M${f.x} ${f.y+10} Q${f.x-12} ${f.y+75} ${baseX} ${baseY}`,stroke:'#718d68','stroke-width':3.2,fill:'none','stroke-linecap':'round'}));
+  stemLayer.appendChild(el('path',{d:`M${f.x-5} ${f.y+55} Q${f.x-29} ${f.y+37} ${f.x-34} ${f.y+51} Q${f.x-20} ${f.y+68} ${f.x-5} ${f.y+55}Z`,fill:'#91a982',stroke:'#6f8b68','stroke-width':.8}));
+  stemLayer.appendChild(el('path',{d:`M${f.x-5} ${f.y+55} Q${f.x-21} ${f.y+53} ${f.x-31} ${f.y+51}`,stroke:'#d1dfc5','stroke-width':1,fill:'none'}));
+  const g=el('g',{transform:`translate(${f.x} ${f.y})`,style:'cursor:grab'});g.appendChild(flowerShape(f.type,f.color,f.id));
   if(f.id===selected)g.appendChild(el('circle',{r:27,fill:'none',stroke:'#b9788d','stroke-width':2,'stroke-dasharray':'4 4'}));
   g.dataset.id=f.id;flowerLayer.appendChild(g);
  });
